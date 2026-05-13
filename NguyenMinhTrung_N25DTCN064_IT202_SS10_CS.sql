@@ -1,6 +1,7 @@
 CREATE DATABASE hopitals_db;
 USE hopitals_db;
 
+
 -- 1. Bảng Khoa (Departments)
 CREATE TABLE Departments (
     Dept_ID INT PRIMARY KEY,
@@ -42,7 +43,7 @@ INSERT INTO Invoices (Invoice_ID, Patient_ID, Dept_ID, Amount) VALUES
 (103, 3, 2, 1000.00);
 -- DROP VIEW Department_Revenue_View;
 CREATE VIEW Department_Revenue_View AS
-SELECT d.Dept_Name, COUNT(p.Patient_ID) AS total_patient, COUNT(i.Amount) AS total_amount FROM Departments d 
+SELECT d.Dept_Name, COUNT(p.Patient_ID) AS total_patient, SUM(i.Amount) AS total_amount FROM Departments d 
 JOIN Invoices i ON i.Dept_ID = d.Dept_ID
 JOIN Patients p ON p.Patient_ID = i.Patient_ID
 GROUP BY d.Dept_Name;
@@ -50,5 +51,5 @@ GROUP BY d.Dept_Name;
 SELECT * FROM Department_Revenue_View;
 
 UPDATE Department_Revenue_View
-SET amount = 100000
-WHERE i.Invoice_ID = 102;
+SET total_amount = 100000
+WHERE d.Dept_Name = 102;
